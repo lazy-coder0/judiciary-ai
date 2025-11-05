@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Judiciary AI</title>
+  <link rel="stylesheet" href="CSS/login.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>⚖️ Judiciary AI</h1>
+        <p>Legal Intelligence System</p>
+      </div>
+
+      <div class="login-tabs">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2>Welcome Back</h2>
+        <p class="form-subtitle">Sign in to access your legal assistant</p>
+
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required />
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="remember-me" />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary">Login</button>
+
+        <p class="demo-credentials">
+          <strong>Demo Account:</strong><br>
+          Email: demo@judiciary.in<br>
+          Password: demo123
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <h2>Create Account</h2>
+        <p class="form-subtitle">Join our legal intelligence platform</p>
+
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input type="text" id="register-name" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="Create a password (min 6 characters)" required minlength="6" />
+        </div>
+
+        <div class="form-group">
+          <label for="register-role">Role</label>
+          <select id="register-role" required>
+            <option value="">Select your role</option>
+            <option value="lawyer">Lawyer</option>
+            <option value="judge">Judge</option>
+            <option value="student">Law Student</option>
+            <option value="citizen">Citizen</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+
+      <div id="error-message" class="error-message" style="display: none;"></div>
+    </div>
+  </div>
+
+  <script src="JS/auth.js"></script>
+</body>
+</html>

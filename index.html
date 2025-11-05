@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judiciary AI - Legal Assistant System</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <!-- Left Drawer -->
+  <div id="drawer" class="drawer">
+    <div class="drawer-header">
+      <h2>⚖️ Menu</h2>
+      <button id="close-drawer" class="close-drawer-btn">&times;</button>
+    </div>
+    
+    <div class="drawer-content">
+      <!-- Profile Section -->
+      <div class="drawer-section">
+        <div class="profile-info">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-details">
+            <h3 id="profile-name">Legal User</h3>
+            <p id="profile-email">user@judiciary.in</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Items -->
+      <div class="drawer-menu">
+        <a href="#" class="drawer-item active" data-drawer-section="chat-history">
+          <span class="drawer-icon">💬</span>
+          <span>Chat History</span>
+        </a>
+        <a href="#" class="drawer-item" data-drawer-section="search-history">
+          <span class="drawer-icon">🔍</span>
+          <span>Search History</span>
+        </a>
+        <a href="#" class="drawer-item" data-drawer-section="profile">
+          <span class="drawer-icon">👤</span>
+          <span>Profile</span>
+        </a>
+        <a href="#" class="drawer-item" data-drawer-section="settings">
+          <span class="drawer-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </div>
+
+      <!-- Drawer Sections Content -->
+      <div class="drawer-sections">
+        <!-- Chat History -->
+        <div id="drawer-chat-history" class="drawer-section-content active">
+          <h3>Recent Conversations</h3>
+          <div id="chat-history-list" class="history-list">
+            <p class="empty-state">No chat history yet. Start a conversation!</p>
+          </div>
+        </div>
+
+        <!-- Search History -->
+        <div id="drawer-search-history" class="drawer-section-content">
+          <h3>Search History</h3>
+          <div id="search-history-list" class="history-list">
+            <p class="empty-state">No search history yet.</p>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div id="drawer-profile" class="drawer-section-content">
+          <h3>Profile Settings</h3>
+          <div class="profile-form">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="profile-name-input" value="Legal User" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="profile-email-input" value="user@judiciary.in" />
+            </div>
+            <div class="form-group">
+              <label>Role</label>
+              <select id="profile-role">
+                <option value="lawyer">Lawyer</option>
+                <option value="judge">Judge</option>
+                <option value="student">Law Student</option>
+                <option value="citizen">Citizen</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="saveProfile()">Save Profile</button>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="drawer-settings" class="drawer-section-content">
+          <h3>Settings</h3>
+          <div class="settings-list">
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="setting-dark-mode" />
+                <span>Dark Mode</span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="setting-notifications" checked />
+                <span>Enable Notifications</span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="setting-save-history" checked />
+                <span>Save Chat History</span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>Language</label>
+              <select id="setting-language">
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="bn">Bengali</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+            <button class="btn-danger" onclick="clearAllHistory()">Clear All History</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Overlay -->
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <button id="menu-btn" class="menu-btn">☰</button>
+      <div class="logo">
+        <h1>⚖️ Judiciary AI</h1>
+        <p>Legal Intelligence System</p>
+      </div>
+      <nav class="main-nav">
+        <a href="#" class="nav-link active" data-section="chat">AI Assistant</a>
+        <a href="#" class="nav-link" data-section="case-analyzer">Case Analyzer</a>
+        <a href="#" class="nav-link" data-section="laws">Law Database</a>
+        <a href="#" class="nav-link" data-section="precedents">Precedents</a>
+      </nav>
+      <div class="user-info">
+        <span id="user-name-display">User</span>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- AI Chat Assistant Section -->
+    <section id="chat-section" class="section active">
+      <div class="chat-container">
+        <div class="chat-header">
+          <h2>🤖 Legal AI Assistant</h2>
+          <p>Ask any legal question - IPC, CrPC, Constitution, Case Laws</p>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+          <div class="message ai-message">
+            <div class="message-avatar">⚖️</div>
+            <div class="message-content">
+              <p>Welcome to Judiciary AI! I'm your legal assistant with knowledge of:</p>
+              <ul>
+                <li>Indian Penal Code (IPC)</li>
+                <li>Criminal Procedure Code (CrPC)</li>
+                <li>Indian Constitution</li>
+                <li>Civil & Criminal Laws</li>
+                <li>Legal Precedents & Case Laws</li>
+              </ul>
+              <p>How can I assist you today?</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-input-area">
+          <div class="suggested-questions">
+            <button class="suggestion-btn" onclick="askQuestion('What is Section 302 IPC?')">Section 302 IPC</button>
+            <button class="suggestion-btn" onclick="askQuestion('Explain Right to Privacy')">Right to Privacy</button>
+            <button class="suggestion-btn" onclick="askQuestion('What is bail procedure in India?')">Bail Procedure</button>
+          </div>
+          <div class="input-container">
+            <textarea id="user-input" placeholder="Ask your legal question..." rows="2"></textarea>
+            <button id="send-btn" class="send-btn">
+              <span>Send</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Analyzer Section -->
+    <section id="case-analyzer-section" class="section">
+      <div class="analyzer-container">
+        <div class="analyzer-header">
+          <h2>📋 Case Analyzer</h2>
+          <p>Analyze case details and get relevant laws, sections, and precedents</p>
+        </div>
+        
+        <div class="case-form">
+          <div class="form-group">
+            <label>Case Type</label>
+            <select id="case-type">
+              <option value="">Select Case Type</option>
+              <option value="criminal">Criminal</option>
+              <option value="civil">Civil</option>
+              <option value="constitutional">Constitutional</option>
+              <option value="family">Family Law</option>
+              <option value="property">Property Dispute</option>
+              <option value="corporate">Corporate Law</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Case Description</label>
+            <textarea id="case-description" rows="6" placeholder="Describe the case in detail..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Upload Case Documents (Optional)</label>
+            <input type="file" id="case-document" accept=".pdf,.doc,.docx" multiple>
+          </div>
+          
+          <button id="analyze-case-btn" class="primary-btn">Analyze Case</button>
+        </div>
+        
+        <div id="analysis-results" class="analysis-results hidden">
+          <h3>Analysis Results</h3>
+          <div id="analysis-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Law Database Section -->
+    <section id="laws-section" class="section">
+      <div class="laws-container">
+        <div class="laws-header">
+          <h2>📚 Law Database</h2>
+          <p>Search through Indian legal codes and acts</p>
+        </div>
+        
+        <div class="search-bar">
+          <input type="text" id="law-search" placeholder="Search for IPC sections, acts, articles...">
+          <button id="law-search-btn" class="primary-btn">Search</button>
+        </div>
+        
+        <div class="law-categories">
+          <div class="category-card" onclick="loadLawCategory('ipc')">
+            <h3>📖 IPC</h3>
+            <p>Indian Penal Code</p>
+          </div>
+          <div class="category-card" onclick="loadLawCategory('crpc')">
+            <h3>⚖️ CrPC</h3>
+            <p>Criminal Procedure Code</p>
+          </div>
+          <div class="category-card" onclick="loadLawCategory('constitution')">
+            <h3>🏛️ Constitution</h3>
+            <p>Indian Constitution</p>
+          </div>
+          <div class="category-card" onclick="loadLawCategory('civil')">
+            <h3>📋 Civil Laws</h3>
+            <p>Civil Procedure Code</p>
+          </div>
+        </div>
+        
+        <div id="law-results" class="law-results"></div>
+      </div>
+    </section>
+
+    <!-- Precedents Section -->
+    <section id="precedents-section" class="section">
+      <div class="precedents-container">
+        <div class="precedents-header">
+          <h2>⚖️ Legal Precedents</h2>
+          <p>Search landmark judgments and case laws</p>
+        </div>
+        
+        <div class="search-bar">
+          <input type="text" id="precedent-search" placeholder="Search by case name, subject, or keywords...">
+          <button id="precedent-search-btn" class="primary-btn">Search</button>
+        </div>
+        
+        <div class="precedents-filters">
+          <select id="court-filter">
+            <option value="">All Courts</option>
+            <option value="supreme">Supreme Court</option>
+            <option value="high">High Courts</option>
+            <option value="district">District Courts</option>
+          </select>
+          
+          <select id="year-filter">
+            <option value="">All Years</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2020-2022">2020-2022</option>
+            <option value="before-2020">Before 2020</option>
+          </select>
+        </div>
+        
+        <div id="precedents-results" class="precedents-results"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <p>Processing your request...</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="JS/config.js"></script>
+  <script src="JS/legal-database.js"></script>
+  <script src="JS/app.js"></script>
+</body>
+</html>
